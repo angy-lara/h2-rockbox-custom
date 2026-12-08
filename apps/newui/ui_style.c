@@ -37,7 +37,7 @@ static const unsigned accents[] = {
 };
 
 #define RGB LCD_RGBPACK
-static const unsigned themes[2][UI_C_COUNT] = {
+static const unsigned themes[4][UI_C_COUNT] = {
     [0] = {     /* Dark */
         [UI_C_BG] = RGB(0x00, 0x00, 0x00),       [UI_C_TEXT] = RGB(0xff, 0xff, 0xff),
         [UI_C_TEXT2] = RGB(0xaa, 0xaa, 0xaa),    [UI_C_MUTED] = RGB(0x8c, 0x8c, 0x8c),
@@ -77,6 +77,62 @@ static const unsigned themes[2][UI_C_COUNT] = {
         [UI_C_LETTER_TOP] = RGB(0x62, 0x62, 0x64), [UI_C_LETTER_BOTTOM] = RGB(0x3a, 0x3a, 0x3c),
         [UI_C_LETTER_FG] = RGB(0xff, 0xff, 0xff),
     },
+    [2] = {     /* Midnight Lavender */
+        [UI_C_BG] = RGB(0x00, 0x00, 0x00),
+        [UI_C_TEXT] = RGB(0xf0, 0xe5, 0xff),
+        [UI_C_TEXT2] = RGB(0xb4, 0x9a, 0xcc),
+        [UI_C_MUTED] = RGB(0x98, 0x82, 0xb0),
+        [UI_C_SEL] = RGB(0xa7, 0x79, 0xe9),
+        [UI_C_SEL_TEXT] = RGB(0x16, 0x0d, 0x21),
+        [UI_C_TRACK] = RGB(0x21, 0x15, 0x2e),
+        [UI_C_PANEL] = RGB(0x21, 0x15, 0x2e),
+        [UI_C_ARTIST] = RGB(0xd8, 0xc2, 0xf0),
+        [UI_C_ALBUM] = RGB(0xb4, 0x9a, 0xcc),
+        [UI_C_FILL] = RGB(0xa7, 0x79, 0xe9),
+        [UI_C_BAR_TOP] = RGB(0x35, 0x21, 0x45),
+        [UI_C_BAR_BOTTOM] = RGB(0x12, 0x0b, 0x1c),
+        [UI_C_BAR_LINE] = RGB(0x57, 0x38, 0x75),
+        [UI_C_TRACK_TOP] = RGB(0x35, 0x21, 0x45),
+        [UI_C_TRACK_BOTTOM] = RGB(0x21, 0x15, 0x2e),
+        [UI_C_OUTLINE] = RGB(0x6b, 0x4e, 0x8a),
+        [UI_C_EDGE] = RGB(0xa7, 0x79, 0xe9),
+        [UI_C_STATUS_FG] = RGB(0xe9, 0xd9, 0xff),
+        [UI_C_ON_ACCENT] = RGB(0x16, 0x0d, 0x21),
+        [UI_C_ON_ACCENT2] = RGB(0x21, 0x15, 0x2e),
+        [UI_C_PH_BG] = RGB(0x21, 0x15, 0x2e),
+        [UI_C_PH_FG] = RGB(0xa7, 0x79, 0xe9),
+        [UI_C_LETTER_TOP] = RGB(0xc5, 0xa4, 0xef),
+        [UI_C_LETTER_BOTTOM] = RGB(0xa7, 0x79, 0xe9),
+        [UI_C_LETTER_FG] = RGB(0x16, 0x0d, 0x21),
+    },
+    [3] = {     /* Black Rose */
+        [UI_C_BG] = RGB(0x00, 0x00, 0x00),
+        [UI_C_TEXT] = RGB(0xff, 0xe5, 0xf1),
+        [UI_C_TEXT2] = RGB(0xc9, 0x9a, 0xaf),
+        [UI_C_MUTED] = RGB(0xb0, 0x82, 0x98),
+        [UI_C_SEL] = RGB(0xf0, 0x80, 0xb5),
+        [UI_C_SEL_TEXT] = RGB(0x26, 0x15, 0x20),
+        [UI_C_TRACK] = RGB(0x2e, 0x15, 0x22),
+        [UI_C_PANEL] = RGB(0x2e, 0x15, 0x22),
+        [UI_C_ARTIST] = RGB(0xf0, 0xc2, 0xd8),
+        [UI_C_ALBUM] = RGB(0xc9, 0x9a, 0xaf),
+        [UI_C_FILL] = RGB(0xf0, 0x80, 0xb5),
+        [UI_C_BAR_TOP] = RGB(0x45, 0x21, 0x37),
+        [UI_C_BAR_BOTTOM] = RGB(0x1c, 0x0b, 0x16),
+        [UI_C_BAR_LINE] = RGB(0x75, 0x38, 0x57),
+        [UI_C_TRACK_TOP] = RGB(0x45, 0x21, 0x37),
+        [UI_C_TRACK_BOTTOM] = RGB(0x2e, 0x15, 0x22),
+        [UI_C_OUTLINE] = RGB(0x8a, 0x4e, 0x6b),
+        [UI_C_EDGE] = RGB(0xf0, 0x80, 0xb5),
+        [UI_C_STATUS_FG] = RGB(0xff, 0xd9, 0xe9),
+        [UI_C_ON_ACCENT] = RGB(0x26, 0x15, 0x20),
+        [UI_C_ON_ACCENT2] = RGB(0x2e, 0x15, 0x22),
+        [UI_C_PH_BG] = RGB(0x2e, 0x15, 0x22),
+        [UI_C_PH_FG] = RGB(0xf0, 0x80, 0xb5),
+        [UI_C_LETTER_TOP] = RGB(0xff, 0xb5, 0xd5),
+        [UI_C_LETTER_BOTTOM] = RGB(0xf0, 0x80, 0xb5),
+        [UI_C_LETTER_FG] = RGB(0x26, 0x15, 0x20),
+    },
 };
 
 bool ui_light(void)
@@ -86,9 +142,15 @@ bool ui_light(void)
 
 unsigned ui_col(enum ui_col c)
 {
+    unsigned theme = global_settings.newui_theme;
+
+    if (theme >= ARRAYLEN(themes))
+        theme = 0;
+
     if (c == UI_C_FILL && ui_light())
         return ui_accent();
-    return themes[ui_light()][c];
+
+    return themes[theme][c];
 }
 
 #define CARD_INSET  6
@@ -96,6 +158,12 @@ unsigned ui_col(enum ui_col c)
 
 unsigned ui_accent(void)
 {
+    if (global_settings.newui_theme == 2)
+        return LCD_RGBPACK(0xa7, 0x79, 0xe9);
+
+    if (global_settings.newui_theme == 3)
+        return LCD_RGBPACK(0xf0, 0x80, 0xb5);
+
     unsigned i = global_settings.newui_accent;
     return accents[i < ARRAYLEN(accents) ? i : 0];
 }
