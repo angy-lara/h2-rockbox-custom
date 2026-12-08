@@ -17920,3 +17920,33 @@
     *: "Skip Startup Animation"
   </voice>
 </phrase>
+
+<phrase>
+  id: LANG_NEWUI_THEME_LAVENDER
+  desc: new UI: Midnight Lavender theme
+  user: core
+  <source>
+    *: "Midnight Lavender"
+  </source>
+  <dest>
+    *: "Midnight Lavender"
+  </dest>
+  <voice>
+    *: "Midnight Lavender"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NEWUI_THEME_ROSE
+  desc: new UI: Black Rose theme
+  user: core
+  <source>
+    *: "Black Rose"
+  </source>
+  <dest>
+    *: "Black Rose"
+  </dest>
+  <voice>
+    *: "Black Rose"
+  </voice>
+</phrase>
+
